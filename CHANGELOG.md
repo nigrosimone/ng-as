@@ -1,5 +1,29 @@
 # Changelog
 
+## [22.2.0](https://github.com/nigrosimone/ng-as/compare/v22.1.0...v22.2.0) (2026-12-08)
+
+### 🚀 Features
+
+- is pipe to narrow a value with a type guard ([fc072b0](https://github.com/nigrosimone/ng-as/commit/fc072b07e9f21f65b7d2f6353116085ec6272d6a))
+- asType helper to publish a type without a fake property ([879fdbb](https://github.com/nigrosimone/ng-as/commit/879fdbbcdc51685df1847cb19393e2af44668c17))
+- ngAsContext directive to type the whole template context ([b25d5ce](https://github.com/nigrosimone/ng-as/commit/b25d5ce30367d7f4b4cb57081018c8a2d40412ab))
+- ngAs pipe alias, type tests and a corrected peer range ([1c7fcec](https://github.com/nigrosimone/ng-as/commit/1c7fcecc85b6e6634dc5330fcb35bdd1d46fc303))
+
+### 📝 Documentation
+
+- replace the StackBlitz demo with a runnable example in-repo ([ad880e8](https://github.com/nigrosimone/ng-as/commit/ad880e840827674fba5891309bbd439dbf2396b5))
+
+### 🤖 CI
+
+- let an explicit release version match the manifest, and bump the actions to v7 ([eb2fc97](https://github.com/nigrosimone/ng-as/commit/eb2fc979120cc56a0a2a6e1488a95bda66cb49f4))
+
+### 🧹 Chores
+
+- take lint-staged 17 ([30a3b1d](https://github.com/nigrosimone/ng-as/commit/30a3b1dc32843caf20702631e3e59f39caec4d0f))
+- format and lint on commit and push, with husky ([b2ea34a](https://github.com/nigrosimone/ng-as/commit/b2ea34aa33f91ec0bfb9c8f9c19ca49a7346a0c1))
+
+**Full Changelog**: https://github.com/nigrosimone/ng-as/compare/v22.1.0...v22.2.0
+
 ## 22.1.0 (2026-07-23)
 
 ### 🚀 Features
