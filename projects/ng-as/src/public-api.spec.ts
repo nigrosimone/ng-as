@@ -4,6 +4,7 @@ describe('public API', () => {
   it('exports exactly the documented surface', () => {
     expect(Object.keys(publicApi).sort()).toEqual([
       'NgAsAliasPipe',
+      'NgAsContextDirective',
       'NgAsDirective',
       'NgAsModule',
       'NgAsPipe',

@@ -129,6 +129,41 @@ export class AppComponent {
 }
 ```
 
+type the whole template context with the `ngAsContext` directive eg.:
+`ngAs` types only `$implicit`. When the context has more keys, `ngAsContext` types all of them:
+
+```ts
+import { Component } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { NgAsContextDirective } from 'ng-as';
+
+interface Person {
+  name: string;
+}
+
+// the type of the whole context passed to the template
+interface PersonContext {
+  $implicit: Person;
+  index: number;
+}
+
+@Component({
+  selector: 'app-root',
+  imports: [NgTemplateOutlet, NgAsContextDirective],
+  template: `
+  <ng-container *ngTemplateOutlet="personTemplate; context: {$implicit: person, index: 1}"></ng-container>
+
+  <ng-template #personTemplate [ngAsContext]="PersonContext" let-person let-i="index">
+    <span>{{ i }}. Hello {{ person.name }}!</span>
+  </ng-template>
+  `,
+})
+export class AppComponent {
+  public PersonContext!: PersonContext; // publish the context type into html template
+  person: Person = { name: 'Simone' }; // the data
+}
+```
+
 ### That's all!
 
 ![alt text](https://github.com/nigrosimone/ng-as/blob/main/help.gif?raw=true)
