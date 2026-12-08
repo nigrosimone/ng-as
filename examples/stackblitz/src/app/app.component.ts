@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { NgAsPipe } from 'ng-as';
+import { asType, NgAsPipe } from 'ng-as';
 
 interface Person {
   name: string;
@@ -20,6 +20,6 @@ interface Person {
   `,
 })
 export class AppComponent {
-  Person!: Person; // publish the type into the template
+  protected readonly Person = asType<Person>(); // publish the type into the template
   person: Person = { name: 'Simone' };
 }
