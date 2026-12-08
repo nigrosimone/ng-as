@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ngAs, NgAsContextDirective, NgAsDirective, NgAsPipe } from 'ng-as';
+import { asType, ngAs, NgAsContextDirective, NgAsDirective, NgAsPipe } from 'ng-as';
 
 // your interface, but also work with any typescript type (class, type, etc.)
 interface Person {
@@ -50,10 +50,9 @@ interface PersonContext {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppComponent {
-  // NOTE: If you have "strictPropertyInitialization" enabled,
-  // you will need to add a non-null assertion (!)
-  public Person!: Person; // publish your interface into html template
-  public PersonContext!: PersonContext; // publish the context type into html template
+  // publish your types into html template
+  protected readonly Person = asType<Person>();
+  protected readonly PersonContext = asType<PersonContext>();
 
   person: Person = { name: 'Simone' }; // the unknown data type
 

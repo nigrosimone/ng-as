@@ -164,6 +164,26 @@ export class AppComponent {
 }
 ```
 
+publish a type without the fake `!` property, with `asType<T>()` eg.:
+`asType<T>()` returns `undefined` at runtime, only its type is used. It works with the pipe, the `ngAs()` function and both directives:
+
+```ts
+import { asType, NgAsPipe } from 'ng-as';
+
+@Component({
+  selector: 'app-root',
+  imports: [NgAsPipe],
+  template: `
+  <ng-template #personTemplate let-person>
+    <span>Hello {{ (person | as: Person).name }}!</span>
+  </ng-template>
+  `,
+})
+export class AppComponent {
+  protected readonly Person = asType<Person>(); // instead of: public Person!: Person;
+}
+```
+
 ### That's all!
 
 ![alt text](https://github.com/nigrosimone/ng-as/blob/main/help.gif?raw=true)
