@@ -31,6 +31,7 @@
     "test:ci": "ng test ng-as --coverage --no-watch",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "check:min-angular": "node .github/scripts/check-min-angular.mjs",
     "release:bump": "node .github/scripts/release.mjs bump",
     "release:notes": "node .github/scripts/release.mjs notes",
     "prepare": "husky"
