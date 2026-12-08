@@ -13,11 +13,11 @@ describe('AppComponent', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('greets through the pipe, the helper and the directive alike', () => {
+  it('greets through the pipe, the helper and the directives alike', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
 
     const greetings = (fixture.nativeElement as HTMLElement).textContent ?? '';
-    expect(greetings.match(/Hello Simone!/g)).toHaveLength(4);
+    expect(greetings.match(/Hello Simone!/g)).toHaveLength(5);
   });
 });
