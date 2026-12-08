@@ -184,6 +184,43 @@ export class AppComponent {
 }
 ```
 
+narrow a value with a type guard, with the `is` pipe eg.:
+unlike `as`, the `is` pipe checks at runtime. It returns the value typed as the guarded type when the guard passes, `null` otherwise.
+The pipe is also registered as `ngIs` (`NgIsAliasPipe`):
+
+```ts
+import { Component } from '@angular/core';
+import { NgIsPipe } from 'ng-as';
+
+interface Cat {
+  kind: 'cat';
+  meow: string;
+}
+
+interface Dog {
+  kind: 'dog';
+  bark: string;
+}
+
+type Animal = Cat | Dog;
+
+@Component({
+  selector: 'app-root',
+  imports: [NgIsPipe],
+  template: `
+  @if (animal | is: isCat; as cat) {
+    <span>{{ cat.meow }}</span>
+  }
+  `,
+})
+export class AppComponent {
+  animal: Animal = { kind: 'cat', meow: 'meow' };
+  readonly isCat = (a: Animal): a is Cat => a.kind === 'cat'; // the type guard
+}
+```
+
+NOTE: `@if` hides a falsy value, so with a guard on `0`, `''` or `false` use `!== null` instead of `as`.
+
 ### That's all!
 
 ![alt text](https://github.com/nigrosimone/ng-as/blob/main/help.gif?raw=true)

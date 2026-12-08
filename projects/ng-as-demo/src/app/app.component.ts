@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { asType, ngAs, NgAsContextDirective, NgAsDirective, NgAsPipe } from 'ng-as';
+import { asType, ngAs, NgAsContextDirective, NgAsDirective, NgAsPipe, NgIsPipe } from 'ng-as';
 
 // your interface, but also work with any typescript type (class, type, etc.)
 interface Person {
@@ -24,6 +24,7 @@ interface PersonContext {
     <ng-container
       *ngTemplateOutlet="contextTemplate; context: { $implicit: person, index: 1 }"
     ></ng-container>
+    <ng-container *ngTemplateOutlet="guardTemplate; context: { $implicit: person }"></ng-container>
     <ng-container *ngTemplateOutlet="noCastTemplate; context: { $implicit: person }"></ng-container>
 
     <ng-template #pipeTemplate let-person>
@@ -42,11 +43,17 @@ interface PersonContext {
       <p>{{ i }}. Hello {{ person.name }}!</p>
     </ng-template>
 
+    <ng-template #guardTemplate let-person>
+      @if (person | is: isPerson; as p) {
+        <p>Hello {{ p.name }}!</p>
+      }
+    </ng-template>
+
     <ng-template #noCastTemplate let-person>
       <p>Hello {{ person.name }}!</p>
     </ng-template>
   `,
-  imports: [NgTemplateOutlet, NgAsDirective, NgAsContextDirective, NgAsPipe],
+  imports: [NgTemplateOutlet, NgAsDirective, NgAsContextDirective, NgAsPipe, NgIsPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppComponent {
@@ -57,4 +64,8 @@ export class AppComponent {
   person: Person = { name: 'Simone' }; // the unknown data type
 
   public readonly $ngAs = ngAs;
+
+  // a type guard: the is pipe narrows with a runtime check
+  protected readonly isPerson = (value: unknown): value is Person =>
+    typeof (value as Person | null)?.name === 'string';
 }

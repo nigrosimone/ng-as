@@ -8,6 +8,8 @@ describe('public API', () => {
       'NgAsDirective',
       'NgAsModule',
       'NgAsPipe',
+      'NgIsAliasPipe',
+      'NgIsPipe',
       'asType',
       'ngAs',
     ]);
